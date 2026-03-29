@@ -37,11 +37,14 @@ def predict():
         prob_control = model_control.predict_proba(features.multiply(weights_control))
         prob_alz = model_alz.predict_proba(features.multiply(weights_alz))
         print(prob_control, prob_alz)
-        prediction = 1 if prob_control[0][1] > prob_alz[0][1] else 0
+        # 1 means Alzheimer's, 0 means Healthy
+        prediction = 1 if prob_alz[0][1] > prob_control[0][1] else 0
+
+        # Send the Alzheimer's probability to the frontend so the math works correctly
         return jsonify({'Prediction': prediction,
-                        'Confidence': prob_control[0][1]})
+                        'Confidence': float(prob_alz[0][1])})
     except Exception as e:
         return jsonify({'error': str(e)})
 
 if __name__ == '__main__':
-    app.run(debug=True, port=3000)
+    app.run(debug=True, port=5000)

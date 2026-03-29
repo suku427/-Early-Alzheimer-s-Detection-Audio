@@ -1,72 +1,119 @@
-# Getting Started with Create React App
+# 🧠 CogniCare: Alzheimer's Early Detection Using NLP on Speech Recognition
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
 
-## Available Scripts
+## 📌 Project Overview
+CogniCare is a full-stack web application designed to aid in the early detection of Alzheimer's disease. By utilizing AssemblyAI's advanced speech-to-text models and Natural Language Processing (NLP), the application analyzes speech patterns, pauses, and linguistic markers from patient audio recordings to predict the likelihood of cognitive decline.
 
-In the project directory, you can run:
+## ✨ Key Features
+- **Real-Time Audio Recording:** Custom React UI for seamless in-browser voice recording.
+- **High-Accuracy Transcription:** Integration with AssemblyAI's `universal-2` speech model for robust audio-to-text conversion.
+- **NLP & Machine Learning:** Analyzes transcripts using trained predictive models (Naive-Bayes SVC, Random Forest, LSTM) to detect linguistic markers of Alzheimer's.
+- **Instant Diagnostics:** Returns a clear, confidence-scored prediction (Positive/Negative) directly to the user interface.
 
-### `npm start`
+## 🛠️ Tech Stack
+- **Frontend:** React.js, Axios, HTML/CSS
+- **Backend:** Python, Flask, Flask-CORS
+- **Machine Learning:** Scikit-learn, Pandas, Spacy
+- **External APIs:** AssemblyAI (Speech-to-Text)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 Getting Started
 
-### `npm test`
+Follow these instructions to set up and run the project locally.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Prerequisites
+- Node.js and npm installed
+- Python 3.8+ installed
+- A free API key from [AssemblyAI](https://www.assemblyai.com/)
 
-### `npm run build`
+### 1. Clone the Repository
+```bash
+git clone <repo-url>
+cd Alzheimer-Detection
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Backend Setup (Flask & ML Models)
+Open a terminal and set up the Python environment:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows use: venv\\Scripts\\activate
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Install the required Python packages
+pip install -r requirements.txt
+```
+> **Note:** The backend is configured to run on port 5000 to prevent conflicts with the React development server.
 
-### `npm run eject`
+### 3. Frontend Setup (React UI)
+Open a second terminal window, navigate to the client folder, and install the Node dependencies.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+cd client
+npm install --legacy-peer-deps
+```
+> **Note:** The `--legacy-peer-deps` flag is required due to React 18 strict peer dependency checks.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 4. Environment Variables
+You must set up your environment variables for the application to communicate with AssemblyAI and your local Flask server.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Inside the `client` folder, create a new file named exactly `.env` and add the following:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```env
+REACT_APP_ASSEMBLYAI_KEY=your_assemblyai_api_key_here
+REACT_APP_PORT=5000
+```
 
-## Learn More
+## 💻 Running the Application
+You will need both the backend and frontend servers running simultaneously.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+#### Terminal 1: Start the Backend
+```bash
+# From the root directory (make sure your venv is activated)
+python backend/app.py
+```
+The Flask API will start running on http://localhost:5000.
 
-### Code Splitting
+#### Terminal 2: Start the Frontend
+```bash
+# From the /client directory
+npm start
+```
+The React application will open in your browser at http://localhost:3000.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-### Analyzing the Bundle Size
+## 📊 Dataset & Model Performance
+**Source:** DementiaBank (Pitt Corpus)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Description:** Audio recordings of individuals describing the "Cookie Theft" picture. The dataset contains samples from both healthy control individuals and those diagnosed with Alzheimer's.
 
-### Making a Progressive Web App
+**Results:**
+- The model achieved an overall accuracy of **84%**.
+- The highest performing model utilized a **Naive-Bayes Support Vector Classifier (NB-SVC)**.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🤝 Contributing
+Contributions, issues, and feature requests are welcome!
 
-### Advanced Configuration
+```bash
+# Fork the Project
+# Create your Feature Branch
+git checkout -b feature/AmazingFeature
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+# Commit your Changes
+git commit -m 'Add some AmazingFeature'
 
-### Deployment
+# Push to the Branch
+git push origin feature/AmazingFeature
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+# Open a Pull Request
+```
 
-### `npm run build` fails to minify
+## 📄 License
+This project is licensed under the [MIT License](LICENSE) - see the LICENSE file for details.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-"# trippy" 
-"# trippy" 

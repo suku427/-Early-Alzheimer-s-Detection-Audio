@@ -61,34 +61,122 @@ const App = () => {
         setElapsedTime(0)
     };
 
+    // const uploadAudioFile = async () => {
+    //     if (audioFile) {
+    //         try {
+    //             const formData = new FormData();
+    //             formData.append('file', audioFile);
+    //             const res = await assembly.post("/upload", formData, {
+    //                 headers: { 'Content-Type': 'multipart/form-data' }
+    //             });
+    //             setUploadURL(res.data.upload_url);
+    //             return res.data.upload_url;
+    //         } catch (err) {
+    //             console.error(err);
+    //         }
+    //     }
+    //     return null;
+    // };
+    // const uploadAudioFile = async () => {
+    //     if (audioFile) {
+    //         try {
+    //             // Send the raw audio file directly instead of using FormData
+    //             const res = await assembly.post("/upload", audioFile, {
+    //                 headers: { 'Content-Type': 'application/octet-stream' }
+    //             });
+    //             setUploadURL(res.data.upload_url);
+    //             return res.data.upload_url;
+    //         } catch (err) {
+    //             console.error(err);
+    //         }
+    //     }
+    //     return null;
+    // };
+
+    // const submitTranscriptionHandler = async () => {
+    //     setIsLoading(true);
+    //     const uploadedURL = await uploadAudioFile();
+    //     if (uploadedURL) {
+    //         try {
+    //             const res = await assembly.post("/transcript", { audio_url: uploadedURL });
+    //             setTranscriptID(res.data.id);
+    //             checkStatusHandler(res.data.id);
+    //         } catch (err) {
+    //             console.error(err);
+    //             setIsLoading(false);
+    //         }
+    //     } else {
+    //         window.alert('Error occurred while uploading your Audio. Please try recording again.');
+    //         setIsLoading(false);
+    //         setAudioFile(null);
+    //     }
+    // };
     const uploadAudioFile = async () => {
         if (audioFile) {
             try {
-                const formData = new FormData();
-                formData.append('file', audioFile);
-                const res = await assembly.post("/upload", formData, {
-                    headers: { 'Content-Type': 'multipart/form-data' }
+                // Using standard fetch guarantees the raw binary file isn't corrupted during upload
+                const response = await fetch('https://api.assemblyai.com/v2/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': process.env.REACT_APP_ASSEMBLYAI_KEY,
+                        'Content-Type': 'application/octet-stream'
+                    },
+                    body: audioFile
                 });
-                setUploadURL(res.data.upload_url);
-                return res.data.upload_url;
+                const data = await response.json();
+                setUploadURL(data.upload_url);
+                return data.upload_url;
             } catch (err) {
-                console.error(err);
+                console.error("Upload failed:", err);
             }
         }
         return null;
     };
 
+    // const submitTranscriptionHandler = async () => {
+    //     setIsLoading(true);
+    //     const uploadedURL = await uploadAudioFile();
+
+    //     if (uploadedURL) {
+    //         try {
+    //             const res = await assembly.post("/transcript", { audio_url: uploadedURL });
+    //             setTranscriptID(res.data.id);
+    //             checkStatusHandler(res.data.id);
+    //         } catch (err) {
+    //             // This will alert the exact error reason returned by AssemblyAI
+    //             const errorMessage = err.response?.data?.error || err.message;
+    //             console.error("AssemblyAI Error Details:", err.response?.data);
+    //             window.alert("AssemblyAI rejected the file: " + errorMessage);
+
+    //             setIsLoading(false);
+    //             setAudioFile(null);
+    //         }
+    //     } else {
+    //         window.alert('Error occurred while uploading your Audio. Please try recording again.');
+    //         setIsLoading(false);
+    //         setAudioFile(null);
+    //     }
+    // };
     const submitTranscriptionHandler = async () => {
         setIsLoading(true);
         const uploadedURL = await uploadAudioFile();
+
         if (uploadedURL) {
             try {
-                const res = await assembly.post("/transcript", { audio_url: uploadedURL });
+                // UPDATED: Added the required speech_models array
+                const res = await assembly.post("/transcript", {
+                    audio_url: uploadedURL,
+                    speech_models: ["universal-2"]
+                });
                 setTranscriptID(res.data.id);
                 checkStatusHandler(res.data.id);
             } catch (err) {
-                console.error(err);
+                const errorMessage = err.response?.data?.error || err.message;
+                console.error("AssemblyAI Error Details:", err.response?.data);
+                window.alert("AssemblyAI rejected the file: " + errorMessage);
+
                 setIsLoading(false);
+                setAudioFile(null);
             }
         } else {
             window.alert('Error occurred while uploading your Audio. Please try recording again.');
